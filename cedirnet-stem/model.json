@@ -1,6 +1,6 @@
 {
   "title": "CeDiRNet-STEM",
-  "description": "Optional nanoparticle center/radius detection and multiclass semantic segmentation of BF/HAADF STEM images, with paired training and paired or single-detector inference.",
+  "description": "Nanoparticle center/radius detection and optional multiclass semantic segmentation of BF/HAADF STEM images, with paired training and paired or single-detector inference. Includes pretrained model for inference on PtCo images.",
   "type": "object",
   "x-toolbox-tags": [
     "attribute",
