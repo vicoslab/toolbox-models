@@ -9,52 +9,48 @@ details: |
   <p>Draw particle ellipses and paint semantic classes. Ellipses train the existing circle model using the mean of their two pixel radii. Export creates the paired-image manifest and class-ID masks; overlaps and unpainted pixels are ignored.</p>
 config: |
   <View className="toolbox-annotation">
-    <Style>
-      .toolbox-annotation h4 {font-size:13px;line-height:18px;font-weight:normal;margin:6px 0 !important;}
-      .ant-collapse { width: 100%; }
-    </Style>
-    <View style="display: grid; grid-template-columns: 1fr minmax(0, 256px); gap: 16px;">
-      <Image name="image" @DATA@ zoom="true" />
-      <View style="display: flex; flex-direction: column; align-items: flex-start; gap: 8px; flex: 0 0 380px;">
-        <Collapse open="true" bordered="true">
-          <Panel value="Split">
-            <Choices name="split" toName="image" showInline="true" choice="single-radio">
-              <Choice value="Train"/>
-              <Choice value="Validation"/>
-              <Choice value="Test"/>
-              <Choice value="Auto" selected="true" />
-            </Choices>
-          </Panel>
-        </Collapse>
-        <Collapse open="true" bordered="true">
-          <Panel value="Particle instances">
-            <Header size="5" value="Select particle class, then draw an ellipse (center click first)." />
-            <Labels name="labels" toName="image" canRotate="true" strokeWidth="2" opacity="0.3">
-              <Label value="PtCo" alias="nanoparticle" background="#14c850" hotkey="p" />
-            </Labels>
-            <Ellipse name="points" toName="image" />
-            <Header size="6" value="The center and mean pixel radius train the circle model; ellipse rotation and eccentricity are not predicted." />
-          </Panel>
-        </Collapse>
-        <Collapse open="true" bordered="true">
-          <Panel value="Segmentation">
-            <Header size="5" value="Select a class, then paint its region." />
-            <Labels name="semantic" toName="image">
-              <Label value="Carbon" background="#f24949" hotkey="1" category="0" />
-              <Label value="Film" background="#49f249" hotkey="2" category="1" />
-              <Label value="Vacuum" background="#4949f2" hotkey="3" category="2" />
-              <Label value="Ignore" background="#808080" hotkey="4" category="255" hint="Use when unsure which category." />
-            </Labels>
-            <Polygon name="tool-polygon" toName="image" />
-            <Header size="6" value="Pres ESC before selecting next class." />
-            <Magicwand name="wand" toName="image" />
-          </Panel>
-        </Collapse>
-        <Collapse open="true" bordered="true">
-          <Panel value="Smart tools">
-            @SMART_TOOLS@
-          </Panel>
-        </Collapse>
-      </View>
+    <Image name="image" @DATA@ zoom="true" />
+    <View className="toolbox-panels">
+      <Collapse open="true" bordered="true">
+        <Panel value="Split">
+          <Choices name="split" toName="image" showInline="true" choice="single-radio">
+            <Choice value="Train"/>
+            <Choice value="Validation"/>
+            <Choice value="Test"/>
+            <Choice value="Auto" selected="true" />
+          </Choices>
+        </Panel>
+      </Collapse>
+      <Collapse open="true" bordered="true">
+        <Panel value="Particle instances">
+          <Header size="5" value="Select particle class, then draw an ellipse (center click first)." />
+          <Labels name="labels" toName="image" canRotate="true" strokeWidth="2" opacity="0.3">
+            <Label value="PtCo" alias="nanoparticle" background="#14c850" hotkey="p" />
+          </Labels>
+          <Ellipse name="points" toName="image" />
+          <Header size="6" value="The center and mean pixel radius train the circle model; ellipse rotation and eccentricity are not predicted." />
+        </Panel>
+      </Collapse>
+      <Collapse open="true" bordered="true">
+        <Panel value="Segmentation">
+          <Header size="5" value="Select a class, then paint its region." />
+          <Labels name="semantic" toName="image">
+            <Label value="Carbon" background="#f24949" hotkey="1" category="0" />
+            <Label value="Film" background="#49f249" hotkey="2" category="1" />
+            <Label value="Vacuum" background="#4949f2" hotkey="3" category="2" />
+            <Label value="Ignore" background="#808080" hotkey="4" category="255" hint="Use when unsure which category." />
+          </Labels>
+          <Polygon name="tool-polygon" toName="image" />
+          <Header size="6" value="Pres ESC before selecting next class." />
+          <Magicwand name="wand" toName="image" />
+        </Panel>
+      </Collapse>
+      <Collapse open="true" bordered="true">
+        <Panel value="Smart tools">
+          <View>
+            <SmartTools name="smart" toName="image" />
+          </View>
+        </Panel>
+      </Collapse>
     </View>
   </View>

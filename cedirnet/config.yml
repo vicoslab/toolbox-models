@@ -10,38 +10,34 @@ details: |
   </dl>
 config: |
   <View className="toolbox-annotation">
-    <Style>
-      .toolbox-annotation h4 {font-size:13px;line-height:18px;font-weight:normal;margin:6px 0 !important;}
-      .ant-collapse { width: 100%; }
-    </Style>
-    <View style="display: grid; grid-template-columns: 1fr minmax(0, 256px); gap: 16px;">
-      <Image name="image" @DATA@ zoom="true" />
-      <View style="display: flex; flex-direction: column; align-items: flex-start; gap: 8px; flex: 0 0 380px;">
-        <Collapse open="true" bordered="true">
-          <Panel value="Split">
-            <Choices name="split" toName="image" showInline="true" choice="single-radio">
-              <Choice value="Train"/>
-              <Choice value="Validation"/>
-              <Choice value="Test"/>
-              <Choice value="Auto" selected="true" />
-            </Choices>
-          </Panel>
-        </Collapse>
-        <Collapse open="true" bordered="true">
-          <Panel value="Particle instances">
-            <Header size="5" value="Select object class, then place keypoints (for point only annotation) or line segments (for center + direction annotations)." />
-            <Labels name="labels" toName="image" strokeWidth="2">
-              <Label value="Object" background="rgba(20, 20, 200, 0.5)" hotkey="o" />
-            </Labels>
-            <KeyPoint name="keypoint" toName="image" />
-            <Vector name="vector" toName="image" />
-          </Panel>
-        </Collapse>
-        <Collapse open="true" bordered="true">
-          <Panel value="Smart tools">
-            @SMART_TOOLS@
-          </Panel>
-        </Collapse>
-      </View>
+    <Image name="image" @DATA@ zoom="true" />
+    <View className="toolbox-panels">
+      <Collapse open="true" bordered="true">
+        <Panel value="Split">
+          <Choices name="split" toName="image" showInline="true" choice="single-radio">
+            <Choice value="Train"/>
+            <Choice value="Validation"/>
+            <Choice value="Test"/>
+            <Choice value="Auto" selected="true" />
+          </Choices>
+        </Panel>
+      </Collapse>
+      <Collapse open="true" bordered="true">
+        <Panel value="Particle instances">
+          <Header size="5" value="Select object class, then place keypoints (for point only annotation) or line segments (for center + direction annotations)." />
+          <Labels name="labels" toName="image" strokeWidth="2">
+            <Label value="Object" background="rgba(20, 20, 200, 0.5)" hotkey="o" />
+          </Labels>
+          <KeyPoint name="keypoint" toName="image" />
+          <Vector name="vector" toName="image" />
+        </Panel>
+      </Collapse>
+      <Collapse open="true" bordered="true">
+        <Panel value="Smart tools">
+          <View>
+            <SmartTools name="smart" toName="image" />
+          </View>
+        </Panel>
+      </Collapse>
     </View>
   </View>

@@ -10,38 +10,34 @@ details: |
   </dl>
 config: |
   <View className="toolbox-annotation">
-    <Style>
-      .toolbox-annotation h4 {font-size:13px;line-height:18px;font-weight:normal;margin:6px 0 !important;}
-      .ant-collapse { width: 100%; }
-    </Style>
-    <View style="display: grid; grid-template-columns: 1fr minmax(0, 256px); gap: 16px;">
-      <Image name="image" @DATA@ zoom="true" />
-      <View style="display: flex; flex-direction: column; align-items: flex-start; gap: 8px; flex: 0 0 380px;">
-        <Collapse open="true" bordered="true">
-          <Panel value="Split">
-            <Choices name="split" toName="image" showInline="true" choice="single-radio">
-              <Choice value="Train"/>
-              <Choice value="Validation"/>
-              <Choice value="Test"/>
-              <Choice value="Auto" selected="true" />
-            </Choices>
-          </Panel>
-        </Collapse>
-        <Collapse open="true" bordered="true">
-          <Panel value="Particle instances">
-            <Header size="5" value="Select anomaly class, and use brush or magic wand to fill in the anomalies." />
-            <Labels name="labels" toName="image">
-              <Label value="Anomaly" background="rgba(200, 20, 20, 0.7)" />
-            </Labels>
-            <Brush name="brush" toName="image" />
-            <MagicWand name="wand" toName="image" />
-          </Panel>
-        </Collapse>
-        <Collapse open="true" bordered="true">
-          <Panel value="Smart tools">
-            @SMART_TOOLS@
-          </Panel>
-        </Collapse>
-      </View>
+    <Image name="image" @DATA@ zoom="true" />
+    <View className="toolbox-panels">
+      <Collapse open="true" bordered="true">
+        <Panel value="Split">
+          <Choices name="split" toName="image" showInline="true" choice="single-radio">
+            <Choice value="Train"/>
+            <Choice value="Validation"/>
+            <Choice value="Test"/>
+            <Choice value="Auto" selected="true" />
+          </Choices>
+        </Panel>
+      </Collapse>
+      <Collapse open="true" bordered="true">
+        <Panel value="Annotation tools">
+          <Header size="5" value="Select anomaly class, and use brush or magic wand to fill in the anomalies." />
+          <Labels name="labels" toName="image">
+            <Label value="Anomaly" background="rgba(200, 20, 20, 0.7)" />
+          </Labels>
+          <Brush name="brush" toName="image" />
+          <MagicWand name="wand" toName="image" />
+        </Panel>
+      </Collapse>
+      <Collapse open="true" bordered="true">
+        <Panel value="Smart tools">
+          <View>
+            <SmartTools name="smart" toName="image" />
+          </View>
+        </Panel>
+      </Collapse>
     </View>
   </View>
