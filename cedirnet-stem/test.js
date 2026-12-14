@@ -64,6 +64,8 @@ Scenario('Smart tool and semantic labels', async ({ I }) => {
     I.click('Inference');
     I.waitForURL(url => url.pathname.startsWith('/model'));
 
+    const alias = 'Retrieve';
+    I.modelOption('Alias', 'text', alias);
     await I.worker(() => {
         I.click('Dataset');
 
@@ -115,9 +117,11 @@ Scenario('Smart tool and semantic labels', async ({ I }) => {
             }
         ];
         I.waitForElement('button[aria-label="polygon-tool"]', 5); // initial load might take a bit longer
+        I.autoAcceptPreannotations();
         for (const ann of annotations) {
             I.waitForElement('button[aria-label="polygon-tool"]');
-            I.seeElement('.lsf-tree__node_type_ellipseregion');
+            I.click(alias);
+            I.waitForElement('.lsf-tree__node_type_ellipseregion');
             I.click('button[aria-label="Hide all regions"]');
             I.click('button[aria-label="polygon-tool"]');
             I.usePlaywrightTo('Select exemplar object', async ({ page }) => {
@@ -127,8 +131,7 @@ Scenario('Smart tool and semantic labels', async ({ I }) => {
                 for (const [k, v] of Object.entries(ann)) {
                     if (v.length == 0) continue;
                     v.push(v[0]);
-                    const label = locator.locator('.lsf-label', { hasText: k });
-                    await label.click();
+                    await locator.locator('.lsf-label', { hasText: k }).click();
                     await page.evaluate('document.querySelector("iframe").contentWindow.document.querySelector(".lsf-main-content").scrollTop = 0');
                     for (const [x, y] of v) {
                         await new Promise(r => setTimeout(r, 10));
