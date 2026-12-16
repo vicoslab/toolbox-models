@@ -5,6 +5,7 @@
     "x-toolbox-tags": [
         "counting",
         "segmentation",
+        "smart annotation",
         "training-free"
     ],
     "x-toolbox-tools": [
