@@ -25,7 +25,7 @@ config: |
         <Panel value="Particle instances">
           <Header size="5" value="Select particle class, then draw an ellipse (center click first)." />
           <Labels name="labels" toName="image" canRotate="true" strokeWidth="2" opacity="0.3">
-            <Label value="PtCo" alias="nanoparticle" background="#14c850" hotkey="p" />
+            @PARTICLE@
           </Labels>
           <Ellipse name="points" toName="image" />
           <Header size="6" value="The center and mean pixel radius train the circle model; ellipse rotation and eccentricity are not predicted." />
@@ -35,10 +35,7 @@ config: |
         <Panel value="Segmentation">
           <Header size="5" value="Select a class, then paint its region." />
           <Labels name="semantic" toName="image">
-            <Label value="Carbon" background="#f24949" hotkey="1" category="0" />
-            <Label value="Film" background="#49f249" hotkey="2" category="1" />
-            <Label value="Vacuum" background="#4949f2" hotkey="3" category="2" />
-            <Label value="Ignore" background="#808080" hotkey="4" category="255" hint="Use when unsure which category." />
+            @SEMANTIC@
           </Labels>
           <Polygon name="tool-polygon" toName="image" />
           <Header size="6" value="Pres ESC before selecting next class." />

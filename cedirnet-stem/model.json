@@ -14,6 +14,51 @@
   "x-toolbox-tools": [
     "image"
   ],
+  "x-toolbox-labels": {
+    "PARTICLE": {
+      "name": "Particle classes",
+      "description": "Classes of particle that can be annotated",
+      "default": [
+        {
+          "value": "PtCo",
+          "background": "#14c850",
+          "alias": "nanoparticle",
+          "hotkey": "p"
+        }
+      ]
+    },
+    "SEMANTIC": {
+      "name": "Semantic classes",
+      "description": "Semantic classes which can be segmented",
+      "default": [
+        {
+          "value": "Carbon",
+          "background": "#f24949",
+          "hotkey": "1",
+          "category": 0
+        },
+        {
+          "value": "Film",
+          "background": "#49f249",
+          "hotkey": "2",
+          "category": 1
+        },
+        {
+          "value": "Vacuum",
+          "background": "#4949f2",
+          "hotkey": "3",
+          "category": 2
+        },
+        {
+          "value": "Ignore",
+          "background": "#808080",
+          "hotkey": "4",
+          "category": 255,
+          "hint": "Use when unsure which category."
+        }
+      ]
+    }
+  },
   "properties": {
     "manifest": {
       "title": "Dataset manifest",
