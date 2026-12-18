@@ -17,7 +17,7 @@
   "x-toolbox-labels": {
     "PARTICLE": {
       "name": "Particle classes",
-      "description": "Classes of particle that can be annotated",
+      "description": "Classes of particle that can be annotated. Currently only one class is supported, must contain alias 'nanoparticle'.",
       "default": [
         {
           "value": "PtCo",
@@ -29,7 +29,7 @@
     },
     "SEMANTIC": {
       "name": "Semantic classes",
-      "description": "Semantic classes which can be segmented",
+      "description": "Semantic classes which can be segmented. Classes must contain value for category (255 is always considered as 'ignore')",
       "default": [
         {
           "value": "Carbon",
