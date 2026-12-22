@@ -1,0 +1,19 @@
+<soft-reset></soft-reset>
+<infer-image name="image">
+    <infer-bbox id="@ALIAS@" name="boxes" multiple>
+        <div id="results"></div>
+    </infer-bbox>
+</infer-image>
+
+<script>
+    document.getElementById("@ALIAS@").onInference = function (request, response) {
+        const showDetections = document.createElement("show-detections");
+        showDetections.masks = response.masks.map(x => `data: image/webp; base64, ${x}`);
+        showDetections.scores = response.scores;
+        showDetections.boxes = response.boxes;
+        showDetections.exemplars = JSON.parse(request.get("boxes"));
+        showDetections.settings = true;
+        showDetections.reference = URL.createObjectURL(request.get("image"));
+        return showDetections;
+    }
+</script>

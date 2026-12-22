@@ -1,0 +1,23 @@
+{
+    "title": "GeCo3",
+    "description": "Exemplar based counting and segmentation. SAM3-based extension of GeCo2, now with text prompts.",
+    "type": "object",
+    "x-toolbox-tags": [
+        "counting",
+        "segmentation",
+        "training-free"
+    ],
+    "x-toolbox-tools": [
+        "rectangle"
+    ],
+    "properties": {
+        "weights": {
+            "title": "Weights",
+            "description": "Path to pretrained model.",
+            "required": [
+                "infer"
+            ],
+            "type": "string"
+        }
+    }
+}
