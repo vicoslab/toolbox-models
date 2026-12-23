@@ -11,6 +11,7 @@ import torch
 from geco import load_model
 from inference import iter_source_masks, predict, render
 from PIL import Image, ImageOps
+from torchvision.ops import box_iou
 
 args = modelargs.parse("./model.json")
 if not (weights := args.get("weights")):
@@ -27,13 +28,16 @@ def load(image):
 
 
 if __name__ == "__main__":
-    image = load(sys.argv[1])
-    drawn_boxes = [[100, 100, 200, 200]]
+    if len(sys.argv) < 3:
+        print(f"Usage: {sys.argv[0]} image 'object description'")
+        sys.exit(0)
+    _, src, prompt = sys.argv
+    image = load(src)
 
-    result = predict(image, drawn_boxes, True)
+    result = predict(model, image, text=prompt)
     obj, text = render(result, 0.5, True, True)
-    if obj and (img := obj.get("image")):
-        img.save("result.png")
+    if obj and (img := obj.get("image")) is not None:
+        Image.fromarray(img).save("result.png")
     print(text)
 else:
     import base64
@@ -112,7 +116,6 @@ else:
             image = load(self.get_local_path(image_path, task_id=tasks[0]["id"]))
 
             image_width, image_height = image.size
-            print(image_width, image_height, flush=True)
 
             exemplars = []
             for region in regions:
@@ -132,8 +135,9 @@ else:
             result = predict(model, image, text="", exemplars=exemplars)
 
             scores = []
+            boxes = []
             masks = []
-            for score, (_, [x1, y1, x2, y2], mask) in zip(
+            for score, (_, bounds, mask) in zip(
                 result["scores"],
                 iter_source_masks(
                     torch.from_numpy(result["mask_logits"]),
@@ -141,14 +145,18 @@ else:
                     *image.size,
                 ),
             ):
-                if score > 0.1:  # scores lower than this are unreliable
-                    scores.append(score)
-                    masks.append(
-                        np.pad(
-                            np.array(mask),
-                            [(y1, image_height - y2), (x1, image_width - x2)],
-                        )
+                x1, y1, x2, y2 = bounds
+                bounds = torch.tensor(bounds).unsqueeze(0)
+                if score < 0.1 or any(box_iou(box, bounds) > 0.5 for box in boxes):
+                    continue
+                boxes.append(bounds)
+                masks.append(
+                    np.pad(
+                        np.array(mask),
+                        [(y1, image_height - y2), (x1, image_width - x2)],
                     )
+                )
+                scores.append(float(score))
 
             predictions = self.get_results(
                 masks=masks,
@@ -192,25 +200,34 @@ else:
 
         boxes = []
         masks = []
+        scores = []
         image = result["image"].copy()
-        for _, bounds, mask in iter_source_masks(
-            torch.from_numpy(result["mask_logits"]),
-            result["ids"],
-            *image.size,
+        for score, (_, bounds, mask) in zip(
+            result["scores"],
+            iter_source_masks(
+                torch.from_numpy(result["mask_logits"]), result["ids"], *image.size
+            ),
         ):
-            x1, y1, x2, y2 = map(int, bounds)
-            boxes.append(
-                [
-                    x1 / image_width,
-                    y1 / image_height,
-                    (x2 - x1) / image_width,
-                    (y2 - y1) / image_height,
-                ]
-            )
-            masks.append(mask.convert("L"))
+            bounds = torch.tensor(bounds).unsqueeze(0)
+            # GeCo3 does nms on boxes, which can have different bounds from mask
+            # we prefer masks, so we do our own nms
+            if any(box_iou(box, bounds) > 0.5 for box in boxes):
+                continue
+            boxes.append(bounds)
+            masks.append(mask)
+            scores.append(float(score))
+
+        def convert(box):
+            x1, y1, x2, y2 = map(float, box.squeeze(0))
+            return [
+                x1 / image_width,
+                y1 / image_height,
+                (x2 - x1) / image_width,
+                (y2 - y1) / image_height,
+            ]
 
         return {
-            "boxes": boxes,
-            "masks": list(map(encode, masks)),
-            "scores": result["scores"].tolist()[: len(masks)],
+            "boxes": [convert(box) for box in boxes],
+            "masks": [encode(mask.convert("L")) for mask in masks],
+            "scores": scores,
         }
